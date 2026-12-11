@@ -151,6 +151,31 @@ body {
   top: 956px;
 }
 
+/* CANCEL BUTTON */
+#cancelKey {
+    position: absolute;
+
+    left: 684px;
+    top: 1320px;
+
+    width: 180px;
+    height: 100px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    outline: none;
+
+    cursor: pointer;
+    z-index: 10;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
 
 /* =========================
    BUTTON SHINE
