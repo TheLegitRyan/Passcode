@@ -190,42 +190,57 @@
 
   }
 
+
+/* =========================
+   KEYPAD
+========================= */
+
+// Normal number buttons
 keys.forEach(button => {
 
     button.addEventListener("pointerdown", event => {
 
         event.preventDefault();
 
-        // Cancel button: delete last digit
-        if (button.dataset.key === "cancel") {
-
-            if (transitioning || enteredCode.length === 0)
-                return;
-
-            flashKey(button);
-
-            enteredCode = enteredCode.slice(0, -1);
-
-            dots.forEach((dot, index) => {
-                dot.classList.toggle(
-                    "filled",
-                    index < enteredCode.length
-                );
-            });
-
-            if (navigator.vibrate) {
-                navigator.vibrate(8);
-            }
-
-            return;
-        }
-
-        // Normal number button
         pressKey(button);
 
     });
 
 });
+
+
+// CANCEL / BACKSPACE
+const cancelKey = document.getElementById("cancelKey");
+
+cancelKey.addEventListener("pointerdown", event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (transitioning || enteredCode.length === 0) {
+        return;
+    }
+
+    // Delete the last digit
+    enteredCode = enteredCode.slice(0, -1);
+
+    // Update all six passcode dots
+    dots.forEach((dot, index) => {
+
+        dot.classList.toggle(
+            "filled",
+            index < enteredCode.length
+        );
+
+    });
+
+    // Haptic feedback
+    if (navigator.vibrate) {
+        navigator.vibrate(8);
+    }
+
+});
+
 
 
 
