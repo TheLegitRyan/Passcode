@@ -190,25 +190,43 @@
 
   }
 
+keys.forEach(button => {
 
-  /* =========================
-     KEYPAD
-     ========================= */
-
-  keys.forEach(button => {
-
-    button.addEventListener(
-      "pointerdown",
-      event => {
+    button.addEventListener("pointerdown", event => {
 
         event.preventDefault();
 
+        // Cancel button: delete last digit
+        if (button.dataset.key === "cancel") {
+
+            if (transitioning || enteredCode.length === 0)
+                return;
+
+            flashKey(button);
+
+            enteredCode = enteredCode.slice(0, -1);
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle(
+                    "filled",
+                    index < enteredCode.length
+                );
+            });
+
+            if (navigator.vibrate) {
+                navigator.vibrate(8);
+            }
+
+            return;
+        }
+
+        // Normal number button
         pressKey(button);
 
-      }
-    );
+    });
 
-  });
+});
+
 
 
   /* =========================
